@@ -35,7 +35,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: auto
           AWS_ENDPOINT_URL_S3: https://fly.storage.tigris.dev
-        run: yeet
+        # Keep the EROFS timestamp independent of the current commit.
+        run: yeet -source-date-epoch 1798768106
       - name: Show new hashes for bootstrap review
         if: failure()
         run: sha256sum dist/sysupdate/bootstrap/fleet-xe/*/*.raw
