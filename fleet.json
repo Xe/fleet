@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "name": "xe",
+      "uid": 21000,
+      "admin": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6NPbPIcCTzeEsjyx0goWyj6fr2qzcfKCCdOUqg0N/v",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF6/+q2dBHEfETomAH7rvDPXHulSXnhcV/szxTAWiKZA",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJIH27tCTJZwJxp+bcWRALtrk7SqnwXZ4/Ae67jIO0eF",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEQGNICNtujCe9C5S8RucBu5wSk/dXVav6ZLl9A57ZQp",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAUJssmDAEqHtYotrGGS/bcP35P5wfXJuFrjgj8Eli8j",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAQjGw4jlwWgnLOvMJxoaK8zwWZXFyNc7tVTPxMiF/BD",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHBFdU4q5q41Pj7AecdEULBbkPpgCfEPafe0kBEIriy3",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOL3l8RoRLMlsn9ro3FrM5JeC5N3CsvJNgZuv82V/ww9",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDRwJCh/LDCXKV+hz3AYucQhQhnHijdOAHKVzUHQ2Y7F",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKoDIoJ9gB9D8RA1dOJKtMiWgzK9Mu1j+jh/HpbUE0Vg",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGsFP0fs1IAUvN/jteW3zigCjaKBfdXScSDPaBQALku7",
+        "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAII2KPzn4wkJpPbj1Qq190vVCWGdOrBsLgZzrRdve2SP1AAAABHNzaDo=",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLNc0vne768sKsTwKMkUJP31vLUxL47CtvKBmu1hlwM"
+      ]
+    }
+  ],
+  "automatic_reboots": true,
+  "extensions": [
+    "tailscale",
+    "gvx",
+    "gvisor"
+  ]
+}
