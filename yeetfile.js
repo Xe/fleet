@@ -3,7 +3,6 @@ const version = yeet.getenv("HYDAELYN_VERSION") || calver.now();
 const extensionRelease = { id: "hydaelyn", level: "1", scope: "system" };
 const signingFingerprint = "ECF56AEB6C4ADFD41DD61083126CE15B8629A0B4";
 const destination = yeet.getenv("PUBLISH") === "yes" ? "s3://xedn/hydaelyn/fleet/homelab" : null;
-const activate = true;
 
 const fleet = readFleet("fleet.json");
 const accounts = fleet.users.map(account);
@@ -24,6 +23,7 @@ function build({ out }) {
   for (const name of fleet.extensions) file.touch(`${policy}/extensions/${name}`);
 }
 
+const releases = [];
 for (const goarch of ["amd64", "arm64"]) {
   const target = { version, goarch, extensionRelease };
   const image = confext.build({ ...target, name: component, platform: "linux", build });
@@ -36,11 +36,11 @@ for (const goarch of ["amd64", "arm64"]) {
     signingFingerprint,
     baseURL: "https://files.xeiaso.net/hydaelyn/fleet/homelab",
     outputDir: "dist/sysupdate",
-    type: activate ? "confext" : "",
-    required: activate,
+    type: "confext",
+    required: true,
   });
 
-  if (destination) sysupdate.publish({ ...release, destination, signingFingerprint });
+  releases.push(release);
 }
 
 // Hydaelyn reserves the upper end of the user range for the admin group.
@@ -76,4 +76,11 @@ function readFleet(path) {
     throw new Error("Duplicate or unsupported extension");
 
   return { users, extensions, automatic_reboots };
+}
+
+if (destination) {
+  if (releases.length !== 2) throw new Error("Build both architectures before publication");
+  yeet.run("./check-bootstrap");
+  for (const release of releases)
+    sysupdate.publish({ ...release, destination, signingFingerprint });
 }

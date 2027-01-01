@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base=https://files.xeiaso.net/hydaelyn/fleet/homelab
+for arch in amd64 arm64; do
+    path="bootstrap/fleet-xe/$arch/fleet-xe-updates.raw"
+    digest=$(sha256sum < "dist/sysupdate/$path")
+    grep -F -A1 -x "  - url: $base/$path" README.md | grep -Fx "    sha256: \"${digest%% *}\""
+done

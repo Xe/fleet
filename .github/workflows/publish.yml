@@ -1,0 +1,38 @@
+name: Publish homelab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homelab
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Yeet
+        run: |
+          ./install-yeet "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/yeet-0.16.0-linux-amd64/bin" >> "$GITHUB_PATH"
+      - name: Import signing key
+        env:
+          KEY: ${{ secrets.FLEET_SIGNING_KEY }}
+        run: printf '%s' "$KEY" | gpg --batch --import
+      - name: Publish signed updates
+        env:
+          PUBLISH: "yes"
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: auto
+          AWS_ENDPOINT_URL_S3: https://fly.storage.tigris.dev
+        run: yeet
