@@ -8,7 +8,7 @@ Use the following Hydaelyn user data for your node's architecture. Install only 
 version: 1
 confexts:
   - url: https://files.xeiaso.net/hydaelyn/fleet/homelab/bootstrap/fleet-xe/amd64/fleet-xe-updates.raw
-    sha256: "6b9c657f51cf386b99bae1cc7cb3a438bafe39c9562a4ce16c74dc6e19dae514"
+    sha256: "4e3ec0c8bf9b66b3fb78533613c8fa5fe3e4ac4e91a6765ae1b8355c6fb4c794"
 ```
 
 ## ARM64
@@ -17,7 +17,7 @@ confexts:
 version: 1
 confexts:
   - url: https://files.xeiaso.net/hydaelyn/fleet/homelab/bootstrap/fleet-xe/arm64/fleet-xe-updates.raw
-    sha256: "7d9448753def3e17a650a9a53556c93421d5e1f5de1ee5c66f52464804b9a83e"
+    sha256: "35e64163fa9c191195d41c624341a186e20edb89b42d965f14335d7d688e5cd2"
 ```
 
 ## Publish a change
