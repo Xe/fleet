@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install Yeet
@@ -36,3 +36,6 @@ jobs:
           AWS_REGION: auto
           AWS_ENDPOINT_URL_S3: https://fly.storage.tigris.dev
         run: yeet
+      - name: Show new hashes for bootstrap review
+        if: failure()
+        run: sha256sum dist/sysupdate/bootstrap/fleet-xe/*/*.raw
